@@ -312,7 +312,7 @@ export class ActorSystem {
 
   /** The subscriber bridging cluster runtime events onto the public stream and the
    * relocation actor, kept to unsubscribe on stop; null while clustering is off. */
-  private _clusterBridge: StreamSubscriber | null = null;
+  private _streamSubscriber: StreamSubscriber | null = null;
 
   /** A worker facade's route for paths of other nodes; null on the
    * main isolate, whose remoting seam serves them instead. */
@@ -784,7 +784,10 @@ export class ActorSystem {
     try {
       await this.bootstrap();
     } catch (error: unknown) {
-      this._logger.error("actor system failed to start", { name: this._name, error });
+      this._logger.error("actor system failed to start", {
+        name: this._name,
+        error,
+      });
       throw error;
     }
 
@@ -971,10 +974,11 @@ export class ActorSystem {
       relocator,
       this._systemGuardian as PID,
     );
+
     this._relocator = relocatorPid;
 
     const bridge: StreamSubscriber = this.onClusterEvent.bind(this);
-    this._clusterBridge = bridge;
+    this._streamSubscriber = bridge;
     this._events.subscribe(bridge, CLUSTER_EVENT_TOPIC);
   }
 
@@ -1011,7 +1015,10 @@ export class ActorSystem {
     try {
       await this.teardown();
     } catch (error: unknown) {
-      this._logger.error("actor system failed to stop", { name: this._name, error });
+      this._logger.error("actor system failed to stop", {
+        name: this._name,
+        error,
+      });
       throw error;
     }
 
@@ -1042,8 +1049,8 @@ export class ActorSystem {
     // Detach the cluster event bridge before the node departs, so no membership
     // event drives a relocation into a system that is tearing down. The relocation
     // actor itself stops with the guardian hierarchy below.
-    const bridge: StreamSubscriber | null = this._clusterBridge;
-    this._clusterBridge = null;
+    const bridge: StreamSubscriber | null = this._streamSubscriber;
+    this._streamSubscriber = null;
     this._relocator = null;
     if (bridge !== null) {
       this._events.unsubscribe(bridge, CLUSTER_EVENT_TOPIC);

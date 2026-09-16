@@ -34,10 +34,6 @@ export default defineConfig({
   ],
   themeConfig: {
     logo: "/logo.svg",
-    nav: [
-      { text: "Guide", link: "/guide/" },
-      { text: "Reference", link: "/actor-system/" },
-    ],
     sidebar: [
       {
         text: "🚀 Guide",

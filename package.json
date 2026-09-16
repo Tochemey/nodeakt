@@ -74,16 +74,16 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@biomejs/biome": "^2.5.9",
-    "@types/node": "^26.2.0",
-    "@vitest/coverage-v8": "^4.1.11",
-    "lefthook": "^2.1.10",
+    "@biomejs/biome": "^2.5.13",
+    "@types/node": "^26.6.0",
+    "@vitest/coverage-v8": "^5.0.1",
+    "lefthook": "^2.1.14",
     "publint": "^0.3.24",
-    "tsdown": "^0.22.14",
-    "tsx": "^4.23.12",
+    "tsdown": "^0.23.0",
+    "tsx": "^4.23.13",
     "typescript": "^7.0.2",
-    "vite": "^8.2.2",
+    "vite": "^8.3.0",
     "vitepress": "^1.6.4",
-    "vitest": "^4.1.11"
+    "vitest": "^5.0.1"
   }
 }

@@ -10,11 +10,8 @@ hero:
     alt: NodeAkt
   actions:
     - theme: brand
-      text: Introduction
+      text: Guide
       link: /guide/
-    - theme: alt
-      text: Reference
-      link: /actor-system/
     - theme: alt
       text: GitHub
       link: https://github.com/Tochemey/nodeakt
